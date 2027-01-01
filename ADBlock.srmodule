@@ -62,14 +62,14 @@ DOMAIN,adx-drcn.op.dbankcloud.cn,REJECT
 # E16 · YouTube · 广告主机
 DOMAIN,ads.youtube.com,REJECT
 # S01 · 穿山甲和巨量引擎
-DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
-DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
-DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
-DOMAIN,api-access.pangolin-sdk-toutiao1.com,REJECT
-DOMAIN,api-access.pangolin-sdk-toutiao2.com,REJECT
-DOMAIN,api-access.pangolin-sdk-toutiao3.com,REJECT
-DOMAIN,api-access.pangolin-sdk-toutiao4.com,REJECT
-DOMAIN,api-access.pangolin-sdk-toutiao5.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao2.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao3.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao4.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao5.com,REJECT,extended-matching,pre-matching
 DOMAIN,ads3-normal-hl.zijieapi.com,REJECT
 DOMAIN,ads3-normal-lf.zijieapi.com,REJECT
 DOMAIN,ads3-normal-lq.zijieapi.com,REJECT
@@ -79,21 +79,21 @@ DOMAIN,ads5-normal-lf.zijieapi.com,REJECT
 DOMAIN,ads5-normal-lq.zijieapi.com,REJECT
 DOMAIN,ads5-normal.zijieapi.com,REJECT
 # S02 · 腾讯优量汇
-DOMAIN-SUFFIX,gdt.qq.com,REJECT
-DOMAIN,ad.qq.com,REJECT
-DOMAIN,adsfile.qq.com,REJECT
-DOMAIN,adslvfile.qq.com,REJECT
-DOMAIN,sdk.e.qq.com,REJECT
-DOMAIN,tangram.e.qq.com,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,adsfile.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,adslvfile.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdk.e.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,tangram.e.qq.com,REJECT,extended-matching,pre-matching
 # S03 · 百度广告
-DOMAIN-SUFFIX,mobads.baidu.com,REJECT
-DOMAIN,adscdn.baidu.com,REJECT
-DOMAIN,mobads-pre-config.cdn.bcebos.com,REJECT
+DOMAIN-SUFFIX,mobads.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,adscdn.baidu.com,REJECT,extended-matching,pre-matching
+DOMAIN,mobads-pre-config.cdn.bcebos.com,REJECT,extended-matching,pre-matching
 # S04 · 快手联盟
-DOMAIN,open.e.kuaishou.cn,REJECT
-DOMAIN,open.e.kuaishou.com,REJECT
-DOMAIN,open.kuaishouzt.com,REJECT
-DOMAIN,api.e.kuaishou.com,REJECT
+DOMAIN,open.e.kuaishou.cn,REJECT,extended-matching,pre-matching
+DOMAIN,open.e.kuaishou.com,REJECT,extended-matching,pre-matching
+DOMAIN,open.kuaishouzt.com,REJECT,extended-matching,pre-matching
+DOMAIN,api.e.kuaishou.com,REJECT,extended-matching,pre-matching
 # S05 · 其他国内广告平台
 DOMAIN-SUFFIX,beizi.biz,REJECT
 DOMAIN-SUFFIX,tobidad.cn,REJECT
@@ -121,28 +121,34 @@ DOMAIN,tpc.googlesyndication-cn.com,REJECT
 DOMAIN,tpc.googlesyndication.com,REJECT
 DOMAIN,adservice.google.com,REJECT
 # S07 · KOOK 等应用共用的广告平台和素材域名。本组对所有应用生效
-DOMAIN-SUFFIX,gdtimg.com,REJECT
-DOMAIN-SUFFIX,ugdtimg.com,REJECT
-DOMAIN-SUFFIX,pgdt.gtimg.com,REJECT
-DOMAIN,pgdt.gtimg.cn,REJECT
-DOMAIN-SUFFIX,adsmind.qq.com,REJECT
-DOMAIN-SUFFIX,tangram.qq.com,REJECT
-DOMAIN-SUFFIX,yfanads.com,REJECT
-DOMAIN,api.shanghailingye.cn,REJECT
-DOMAIN,bid.shanghailingye.cn,REJECT
-DOMAIN,sdk-adx.shanghailingye.cn,REJECT
-DOMAIN,sdk.hzzfcm.com,REJECT
-DOMAIN-SUFFIX,atdplus.cn,REJECT
-DOMAIN-SUFFIX,ubixai.com,REJECT
-DOMAIN-SUFFIX,qttunion.com,REJECT
-DOMAIN-SUFFIX,adkwai.com,REJECT
-DOMAIN-SUFFIX,adukwai.com,REJECT
-DOMAIN,open.kwaizt.com,REJECT
-DOMAIN-KEYWORD,-ad.video.yximgs.com,REJECT
-DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT
-DOMAIN-SUFFIX,bdvivid.com,REJECT
-DOMAIN,api.aqyad.com,REJECT
-DOMAIN,sdk.aqyad.com,REJECT
+DOMAIN-SUFFIX,gdtimg.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,ugdtimg.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,pgdt.gtimg.com,REJECT,extended-matching,pre-matching
+DOMAIN,pgdt.gtimg.cn,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,adsmind.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,tangram.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,yfanads.com,REJECT,extended-matching,pre-matching
+DOMAIN,api.shanghailingye.cn,REJECT,extended-matching,pre-matching
+DOMAIN,bid.shanghailingye.cn,REJECT,extended-matching,pre-matching
+DOMAIN,sdk-adx.shanghailingye.cn,REJECT,extended-matching,pre-matching
+DOMAIN,sdk.hzzfcm.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,atdplus.cn,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,ubixai.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,qttunion.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,adkwai.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,adukwai.com,REJECT,extended-matching,pre-matching
+DOMAIN,open.kwaizt.com,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,-ad.video.yximgs.com,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,bdvivid.com,REJECT,extended-matching,pre-matching
+DOMAIN,api.aqyad.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdk.aqyad.com,REJECT,extended-matching,pre-matching
+# S08 · 开屏广告网络补充
+DOMAIN-SUFFIX,pangolin.snssdk.com,REJECT,extended-matching,pre-matching
+DOMAIN,p.l.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN,ali-ad.a.yximgs.com,REJECT,extended-matching,pre-matching
+DOMAIN,hw-ot-ad.a.yximgs.com,REJECT,extended-matching,pre-matching
+DOMAIN,tx-ad.a.yximgs.com,REJECT,extended-matching,pre-matching
 
 [URL Rewrite]
 # G01 · 高德地图
@@ -152,7 +158,7 @@ DOMAIN,sdk.aqyad.com,REJECT
 # G02 · 网易云音乐
 ^https?://(?:interface\.music\.163\.com|ipv4\.music\.163\.com|interface0\.music\.163\.com|interface1\.music\.163\.com|interface2\.music\.163\.com|interface3\.music\.163\.com|interface4\.music\.163\.com|interface5\.music\.163\.com|interface6\.music\.163\.com|interface7\.music\.163\.com|interface8\.music\.163\.com|interface9\.music\.163\.com)/x?e?api/ad(?:/[^?#]*)?(?:\?[^#]*)?$ - reject-dict
 # B02 · 哔哩哔哩 · 素材补拦
-^https?://upos-sz-static\.bilivideo\.com/ssaxcode/\w{2}/\w{2}/\w{32}-\d+-SPLASH(?:[.-][A-Za-z0-9_.-]+)?/?(?:\?[^#]*)?$ - reject
+^https?://upos-sz-static\.bilivideo\.com/ssaxcode/(?:[^/?#]+/)*[^/?#]*[-_][Ss][Pp][Ll][Aa][Ss][Hh](?:[._-][A-Za-z0-9_.-]+)?/?(?:\?[^#]*)?$ - reject
 # G03 · 米游社
 ^https?://(?:bbs-api\.miyoushe\.com|bbs-api-ab\.miyoushe\.com)/apihub/api/getAppSplash/?(?:\?[^#]*)?$ - reject-dict
 # G04 · TapTap
@@ -200,8 +206,8 @@ DOMAIN,sdk.aqyad.com,REJECT
 
 [Map Local]
 # B01 · 哔哩哔哩 · 开屏接口
-^https?://(?:app\.bilibili\.com|app\.biliapi\.net|app\.biliapi\.com)/x/v\d+/(?:splash/list|index/splash)/?(?:\?[^#]*)?$ data-type=base64 data="eyJjb2RlIjowLCJtZXNzYWdlIjoiT0siLCJ0dGwiOjEsImRhdGEiOnsibWF4X3RpbWUiOjAsIm1pbl9pbnRlcnZhbCI6MCwicHVsbF9pbnRlcnZhbCI6OTAwLCJrZWVwX2lkcyI6W10sInNob3ciOltdLCJsaXN0IjpbXSwiZXZlbnRfbGlzdCI6W10sInByZWxvYWQiOltdLCJzcGxhc2hfcmVxdWVzdF9pZCI6IiJ9fQ==" status-code=200 header="Content-Type:application/json|Cache-Control:no-store"
-^https?://(?:app\.bilibili\.com|app\.biliapi\.net|app\.biliapi\.com)/x/v\d+/splash/(?:show|brand/list|event/list2)/?(?:\?[^#]*)?$ data-type=base64 data="eyJjb2RlIjowLCJtZXNzYWdlIjoiT0siLCJ0dGwiOjEsImRhdGEiOnsic2hvdyI6W10sImV2ZW50X2xpc3QiOltdLCJwcmVsb2FkIjpbXSwibGlzdCI6W10sImtlZXBfaWRzIjpbXX19" status-code=200 header="Content-Type:application/json|Cache-Control:no-store"
+^https?://(?:app\.bilibili\.com|app\.biliapi\.net|app\.biliapi\.com)/x/v\d+/splash/list/?(?:\?[^#]*)?$ data-type=text data="OK" status-code=200 header="Content-Type:text/plain|Content-Length:2|Cache-Control:no-store"
+^https?://(?:app\.bilibili\.com|app\.biliapi\.net|app\.biliapi\.com)/x/v\d+/(?:index/splash|splash/(?:brand/(?:list|show)|event/list|ad/list|topview/list))/?(?:\?[^#]*)?$ data-type=base64 data="eyJjb2RlIjowLCJtZXNzYWdlIjoiT0siLCJ0dGwiOjEsImRhdGEiOnsibWF4X3RpbWUiOjAsIm1pbl9pbnRlcnZhbCI6MCwicHVsbF9pbnRlcnZhbCI6OTAwLCJzaG93IjpbXSwiZXZlbnRfbGlzdCI6W10sInByZWxvYWQiOltdLCJsaXN0IjpbXSwia2VlcF9pZHMiOltdLCJxdWVyeV9saXN0IjpbXSwiYnJhbmRfbGlzdCI6W10sInNwbGFzaF9saXN0IjpbXSwiYWRfbGlzdCI6W10sImNhcmRfbGlzdCI6W10sIm1hdGVyaWFsX2xpc3QiOltdLCJmb3JjZV9saXN0IjpbXSwidG9wdmlld19saXN0IjpbXSwidG9wX3ZpZXdfbGlzdCI6W10sInNwbGFzaF9yZXF1ZXN0X2lkIjoiIn19" status-code=200 header="Content-Type:application/json|Cache-Control:no-store"
 # G05 · 百度贴吧
 ^https?://(?:tiebac\.baidu\.com|c\.tieba\.baidu\.com)/c/f/ad/getSplashAd/?(?:\?[^#]*)?$ data-type=base64 data="eyJlcnJvcl9jb2RlIjoyMjMwMjA5LCJkYXRhIjpudWxsfQ==" status-code=200 header="Content-Type:application/json|Cache-Control:no-store"
 
@@ -227,6 +233,9 @@ http-response-jq ^https?://poplayer\.template\.alibaba\.com/[A-Za-z0-9_-]+\.json
 http-response-jq ^https?://guide-acs\.m\.taobao\.com/gw/mtop\.taobao\.cloudvideo\.video\.query(?:/\d+(?:\.\d+)*|)/?(?:\?[^#]*)?$ 'if type == "object" then (if (.data | type) == "object" then .data |= (if has("duration") and ((.resources | type) == "array" or (.caches | type) == "array") then (if (.resources | type) == "array" then .resources = [] else . end) | (if (.caches | type) == "array" then .caches = [] else . end) | (if (.duration | type) == "number" then .duration = 0 elif (.duration | type) == "string" and (.duration | test("^[0-9]+$")) then .duration = "0" else . end) else . end) else . end) else . end'
 # E05 · KOOK · 只处理用户设置响应中的两个广告字段
 http-response-jq ^https?://(?:www|m)\.kookapp\.cn/api/v\d+/user/settings/?(?:\?[^#]*)?$ 'def clean: if type == "object" then del(.ad_banner) | if has("advertise_on_off") then .advertise_on_off |= (if type == "boolean" then false elif type == "number" then 0 elif . == "1" or . == "0" then "0" elif . == "true" or . == "false" then "false" elif . == "on" or . == "off" then "off" else empty end) else . end else . end; if type == "object" then clean | if (.data | type) == "object" then .data |= clean else . end else . end'
+# B01 · 哔哩哔哩 · 保留开屏会话字段，清空展示、活动与推广预加载列表
+http-response-jq ^https?://(?:app\.bilibili\.com|app\.biliapi\.net|app\.biliapi\.com)/x/v\d+/splash/(?:show|event/list2)/?(?:\?[^#]*)?$ 'if type == "object" and (.data | type) == "object" then .data |= with_entries(if (.key | IN("show","event_list","preload","list","keep_ids","query_list","brand_list","splash_list","ad_list","card_list","material_list","force_list","topview_list","top_view_list")) and (.value | type) == "array" then .value = [] else . end) else . end'
+http-response-jq ^https?://(?:app\.bilibili\.com|app\.biliapi\.net|app\.biliapi\.com)/x/resource/peak/download/?(?:\?[^#]*)?$ 'if type == "object" and (.data | type) == "object" and (.data.resource | type) == "array" then .data.resource |= map(if type == "object" and (.type == "brand_splash" or .type == "egg") and (.list | type) == "array" then .list = [] else . end) else . end'
 
 [Script]
 # B04 · 哔哩哔哩 · 播放器下方和视频详情页广告，保留普通内容
