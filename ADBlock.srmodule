@@ -120,6 +120,29 @@ DOMAIN,securepubads.g.doubleclick.net,REJECT
 DOMAIN,tpc.googlesyndication-cn.com,REJECT
 DOMAIN,tpc.googlesyndication.com,REJECT
 DOMAIN,adservice.google.com,REJECT
+# S07 · KOOK 等应用共用的广告平台和素材域名。本组对所有应用生效
+DOMAIN-SUFFIX,gdtimg.com,REJECT
+DOMAIN-SUFFIX,ugdtimg.com,REJECT
+DOMAIN-SUFFIX,pgdt.gtimg.com,REJECT
+DOMAIN,pgdt.gtimg.cn,REJECT
+DOMAIN-SUFFIX,adsmind.qq.com,REJECT
+DOMAIN-SUFFIX,tangram.qq.com,REJECT
+DOMAIN-SUFFIX,yfanads.com,REJECT
+DOMAIN,api.shanghailingye.cn,REJECT
+DOMAIN,bid.shanghailingye.cn,REJECT
+DOMAIN,sdk-adx.shanghailingye.cn,REJECT
+DOMAIN,sdk.hzzfcm.com,REJECT
+DOMAIN-SUFFIX,atdplus.cn,REJECT
+DOMAIN-SUFFIX,ubixai.com,REJECT
+DOMAIN-SUFFIX,qttunion.com,REJECT
+DOMAIN-SUFFIX,adkwai.com,REJECT
+DOMAIN-SUFFIX,adukwai.com,REJECT
+DOMAIN,open.kwaizt.com,REJECT
+DOMAIN-KEYWORD,-ad.video.yximgs.com,REJECT
+DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT
+DOMAIN-SUFFIX,bdvivid.com,REJECT
+DOMAIN,api.aqyad.com,REJECT
+DOMAIN,sdk.aqyad.com,REJECT
 
 [URL Rewrite]
 # G01 · 高德地图
@@ -152,8 +175,8 @@ DOMAIN,adservice.google.com,REJECT
 # E01 · 抖音
 ^https?://(?:aweme\.snssdk\.com|api5-normal-lq\.amemv\.com|api5-normal-m\.amemv\.com)/aweme/v\d+/(?:screen/ad|ad)(?:/[^?#]*)?(?:\?[^#]*)?$ - reject-dict
 ^https?://(?:aweme\.snssdk\.com|api5-normal-lq\.amemv\.com|api5-normal-m\.amemv\.com)/api/ad/(?!feedback(?:/|\?|$)|personality_switch(?:/|\?|$)|splash_shake_switch(?:/|\?|$))[^?#]+(?:\?[^#]*)?$ - reject-dict
-# E05 · KOOK
-^https?://www\.kookapp\.cn/api/v\d+/(?:ad/config|promotion/ongoing)/?(?:\?[^#]*)?$ - reject-dict
+# E05 · KOOK · 广告配置和推广
+^https?://(?:www|m)\.kookapp\.cn/api/v\d+/(?:ad/config|promotion/ongoing)/?(?:\?[^#]*)?$ - reject-dict
 # E06 · 小黑盒
 ^https?://api\.xiaoheihe\.cn/account/get_ads_info(?:_v2)?/?(?:\?[^#]*)?$ - reject-dict
 # E07 · 京东 · 额外启动投放
@@ -202,6 +225,8 @@ http-response-jq ^https?://wmapi\.meituan\.com/api/v\d+/(?:loadInfo|appstatus)/?
 http-response-jq ^https?://poplayer\.template\.alibaba\.com/[A-Za-z0-9_-]+\.json/?(?:\?[^#]*)?$ 'if type == "object" then ((if (.res | type) == "object" then .res |= ((if (.images | type) == "array" then .images = [] else . end) | (if (.videos | type) == "array" then .videos = [] else . end)) else . end) | (if (.mainRes | type) == "object" then .mainRes |= (if (.images | type) == "array" then .images = [] else . end) else . end)) else . end'
 # E18 · 淘宝 · 开屏视频
 http-response-jq ^https?://guide-acs\.m\.taobao\.com/gw/mtop\.taobao\.cloudvideo\.video\.query(?:/\d+(?:\.\d+)*|)/?(?:\?[^#]*)?$ 'if type == "object" then (if (.data | type) == "object" then .data |= (if has("duration") and ((.resources | type) == "array" or (.caches | type) == "array") then (if (.resources | type) == "array" then .resources = [] else . end) | (if (.caches | type) == "array" then .caches = [] else . end) | (if (.duration | type) == "number" then .duration = 0 elif (.duration | type) == "string" and (.duration | test("^[0-9]+$")) then .duration = "0" else . end) else . end) else . end) else . end'
+# E05 · KOOK · 只处理用户设置响应中的两个广告字段
+http-response-jq ^https?://(?:www|m)\.kookapp\.cn/api/v\d+/user/settings/?(?:\?[^#]*)?$ 'def clean: if type == "object" then del(.ad_banner) | if has("advertise_on_off") then .advertise_on_off |= (if type == "boolean" then false elif type == "number" then 0 elif . == "1" or . == "0" then "0" elif . == "true" or . == "false" then "false" elif . == "on" or . == "off" then "off" else empty end) else . end else . end; if type == "object" then clean | if (.data | type) == "object" then .data |= clean else . end else . end'
 
 [Script]
 # B04 · 哔哩哔哩 · 播放器下方和视频详情页广告，保留普通内容
@@ -210,4 +235,4 @@ ADBlock.BiliView = type=http-response,pattern=^https://(?:grpc\.biliapi\.net|app
 [MITM]
 # HTTP/2 解密对当前配置的所有解密主机生效。若需沿用主配置的设置，可注释下一行。
 h2 = true
-hostname = %APPEND% acs.m.goofish.com, amap-aos-info-nogw.amap.com, api.fqnovel.com, api.m.jd.com, api.pinduoduo.com, api.taptapdada.com, api.xiaoheihe.cn, api.yangkeduo.com, api5-normal-lf.fqnovel.com, api5-normal-lq.amemv.com, api5-normal-m.amemv.com, api5-normal-sinfonlinea.fqnovel.com, api5-normal-sinfonlinec.fqnovel.com, app.10086.cn, app.biliapi.com, app.biliapi.net, app.bilibili.com, aweme.snssdk.com, baichuan.baidu.com, bbs-api-ab.miyoushe.com, bbs-api.miyoushe.com, c.tieba.baidu.com, cdke.youdao.com, client.app.coc.10086.cn, clientaccess.10086.cn, dict.youdao.com, edith.rnote.com, edith.xiaohongshu.com, g-acs.m.goofish.com, grpc.biliapi.net, guide-acs.m.taobao.com, i-lq.snssdk.com, interface.music.163.com, interface0.music.163.com, interface1.music.163.com, interface2.music.163.com, interface3.music.163.com, interface4.music.163.com, interface5.music.163.com, interface6.music.163.com, interface7.music.163.com, interface8.music.163.com, interface9.music.163.com, ipv4.music.163.com, is-lq.snssdk.com, list-app-m.i4.cn, m5.amap.com, poplayer.template.alibaba.com, reading.snssdk.com, syh.zybang.com, tiance.wps.cn, tiebac.baidu.com, upos-sz-static.bilivideo.com, wmapi.meituan.com, www.kookapp.cn, www.xiaohongshu.com, www.zybang.com, xyst.yuanfudao.com
+hostname = %APPEND% acs.m.goofish.com, amap-aos-info-nogw.amap.com, api.fqnovel.com, api.m.jd.com, api.pinduoduo.com, api.taptapdada.com, api.xiaoheihe.cn, api.yangkeduo.com, api5-normal-lf.fqnovel.com, api5-normal-lq.amemv.com, api5-normal-m.amemv.com, api5-normal-sinfonlinea.fqnovel.com, api5-normal-sinfonlinec.fqnovel.com, app.10086.cn, app.biliapi.com, app.biliapi.net, app.bilibili.com, aweme.snssdk.com, baichuan.baidu.com, bbs-api-ab.miyoushe.com, bbs-api.miyoushe.com, c.tieba.baidu.com, cdke.youdao.com, client.app.coc.10086.cn, clientaccess.10086.cn, dict.youdao.com, edith.rnote.com, edith.xiaohongshu.com, g-acs.m.goofish.com, grpc.biliapi.net, guide-acs.m.taobao.com, i-lq.snssdk.com, interface.music.163.com, interface0.music.163.com, interface1.music.163.com, interface2.music.163.com, interface3.music.163.com, interface4.music.163.com, interface5.music.163.com, interface6.music.163.com, interface7.music.163.com, interface8.music.163.com, interface9.music.163.com, ipv4.music.163.com, is-lq.snssdk.com, list-app-m.i4.cn, m.kookapp.cn, m5.amap.com, poplayer.template.alibaba.com, reading.snssdk.com, syh.zybang.com, tiance.wps.cn, tiebac.baidu.com, upos-sz-static.bilivideo.com, wmapi.meituan.com, www.kookapp.cn, www.xiaohongshu.com, www.zybang.com, xyst.yuanfudao.com
