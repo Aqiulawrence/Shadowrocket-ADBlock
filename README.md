@@ -13,7 +13,7 @@ https://raw.githubusercontent.com/Aqiulawrence/Shadowrocket-ADBlock/refs/heads/m
 ```
 
 1. 全局路由选择「配置」。在当前配置中开启 **HTTPS 解密**，安装并信任由自己设备生成的证书。已经配置过的用户无需重复安装。
-2. 清空 App 缓存、重启 iPhone 并打开 Shadowrocket。
+2. 清空 App 缓存。
 
 ## 拦截范围
 
