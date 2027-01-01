@@ -1,6 +1,8 @@
 # ADBlock
 
-自用 Shadowrocket 去广告模块。我主要用的哔哩哔哩、网易云音乐等 app 都能完美拦截，其他 app 若无法拦截请提交 issue。
+自用 Shadowrocket 去广告模块。包含 28 款 App 的去广告规则，另含 54 条通用广告拦截规则，其他 App 若无法拦截请提交 issue。
+
+28 款 App 分别为：高德地图、网易云音乐、哔哩哔哩、米游社、TapTap、百度贴吧、小红书、京东、淘宝、拼多多、闲鱼、美团、网易有道词典、墨迹天气、抖音、同花顺、中国建设银行、云闪付、KOOK、小黑盒、中国移动、作业帮、小猿搜题、WPS Office、番茄小说、爱思全能版、华为运动健康、YouTube。
 
 ## 安装
 
@@ -11,7 +13,7 @@ https://raw.githubusercontent.com/Aqiulawrence/Shadowrocket-ADBlock/refs/heads/m
 ```
 
 1. 全局路由选择「配置」。在当前配置中开启 **HTTPS 解密**，安装并信任由自己设备生成的证书。已经配置过的用户无需重复安装。
-2. 清空 app 缓存、重启 iPhone 并打开 Shadowrocket。
+2. 清空 App 缓存、重启 iPhone 并打开 Shadowrocket。
 
 ## 拦截范围
 
