@@ -1,6 +1,6 @@
 #!name=ADBlock
 #!url=https://raw.githubusercontent.com/Aqiulawrence/Shadowrocket-ADBlock/refs/heads/main/ADBlock.srmodule
-#!date=2027-01-01
+#!date=2027-01-02
 
 [Rule]
 # G01 · 高德地图
@@ -39,19 +39,12 @@ DOMAIN,dsp.youdao.com,REJECT
 DOMAIN,dsp-impr2.youdao.com,REJECT
 DOMAIN,impservice.dictapp.youdao.com,REJECT
 DOMAIN,ad-sdk-config.youdao.com,REJECT
-# G13 · 墨迹天气
-DOMAIN,adlaunch.moji.com,REJECT
-DOMAIN,ad.api.moji.com,REJECT
-DOMAIN,ads.mojicdn.com,REJECT
 # E02 · 同花顺
 DOMAIN,adm.10jqka.com.cn,REJECT
 DOMAIN-SUFFIX,ad.thsi.cn,REJECT
 # E03 · 中国建设银行
 DOMAIN,adv.ccb.com,REJECT
 DOMAIN,imageadv.ccb.com,REJECT
-# E04 · 云闪付
-DOMAIN,ads.95516.com,REJECT
-DOMAIN,ads.cup.com.cn,REJECT
 # E10 · 作业帮
 DOMAIN,adx.zuoyebang.com,REJECT
 # E12 · WPS Office
@@ -199,8 +192,6 @@ DOMAIN,tx-ad.a.yximgs.com,REJECT,extended-matching,pre-matching
 ^https?://tiance\.wps\.cn/dce/exec/api/market/activity/?(?:\?[^#]*)?$ - reject-dict
 # E13 · 番茄小说
 ^https?://(?:api5-normal-lf\.fqnovel\.com|api5-normal-sinfonlinec\.fqnovel\.com|api5-normal-sinfonlinea\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com|i-lq\.snssdk\.com|is-lq\.snssdk\.com)/api/ad/(?:splash|preload_ad|v\d+/(?:splash|ack/splash))(?:/[^?#]*)?(?:\?[^#]*)?$ - reject-dict
-# E14 · 爱思全能版
-^https?://list-app-m\.i4\.cn/getopfstadinfo\.xhtml/?(?:\?[^#]*)?$ - reject-200
 # S03 · 百度广告
 ^https?://baichuan\.baidu\.com/rs/adpmobile/launch(?:/[^?#]*)?(?:\?[^#]*)?$ - reject
 
@@ -244,4 +235,4 @@ ADBlock.BiliView = type=http-response,pattern=^https://(?:grpc\.biliapi\.net|app
 [MITM]
 # HTTP/2 解密对当前配置的所有解密主机生效。若需沿用主配置的设置，可注释下一行。
 h2 = true
-hostname = %APPEND% acs.m.goofish.com, amap-aos-info-nogw.amap.com, api.fqnovel.com, api.m.jd.com, api.pinduoduo.com, api.taptapdada.com, api.xiaoheihe.cn, api.yangkeduo.com, api5-normal-lf.fqnovel.com, api5-normal-lq.amemv.com, api5-normal-m.amemv.com, api5-normal-sinfonlinea.fqnovel.com, api5-normal-sinfonlinec.fqnovel.com, app.10086.cn, app.biliapi.com, app.biliapi.net, app.bilibili.com, aweme.snssdk.com, baichuan.baidu.com, bbs-api-ab.miyoushe.com, bbs-api.miyoushe.com, c.tieba.baidu.com, cdke.youdao.com, client.app.coc.10086.cn, clientaccess.10086.cn, dict.youdao.com, edith.rnote.com, edith.xiaohongshu.com, g-acs.m.goofish.com, grpc.biliapi.net, guide-acs.m.taobao.com, i-lq.snssdk.com, interface.music.163.com, interface0.music.163.com, interface1.music.163.com, interface2.music.163.com, interface3.music.163.com, interface4.music.163.com, interface5.music.163.com, interface6.music.163.com, interface7.music.163.com, interface8.music.163.com, interface9.music.163.com, ipv4.music.163.com, is-lq.snssdk.com, list-app-m.i4.cn, m.kookapp.cn, m5.amap.com, poplayer.template.alibaba.com, reading.snssdk.com, syh.zybang.com, tiance.wps.cn, tiebac.baidu.com, upos-sz-static.bilivideo.com, wmapi.meituan.com, www.kookapp.cn, www.xiaohongshu.com, www.zybang.com, xyst.yuanfudao.com
+hostname = %APPEND% acs.m.goofish.com, amap-aos-info-nogw.amap.com, api.fqnovel.com, api.m.jd.com, api.pinduoduo.com, api.taptapdada.com, api.xiaoheihe.cn, api.yangkeduo.com, api5-normal-lf.fqnovel.com, api5-normal-lq.amemv.com, api5-normal-m.amemv.com, api5-normal-sinfonlinea.fqnovel.com, api5-normal-sinfonlinec.fqnovel.com, app.10086.cn, app.biliapi.com, app.biliapi.net, app.bilibili.com, aweme.snssdk.com, baichuan.baidu.com, bbs-api-ab.miyoushe.com, bbs-api.miyoushe.com, c.tieba.baidu.com, cdke.youdao.com, client.app.coc.10086.cn, clientaccess.10086.cn, dict.youdao.com, edith.rnote.com, edith.xiaohongshu.com, g-acs.m.goofish.com, grpc.biliapi.net, guide-acs.m.taobao.com, i-lq.snssdk.com, interface.music.163.com, interface0.music.163.com, interface1.music.163.com, interface2.music.163.com, interface3.music.163.com, interface4.music.163.com, interface5.music.163.com, interface6.music.163.com, interface7.music.163.com, interface8.music.163.com, interface9.music.163.com, ipv4.music.163.com, is-lq.snssdk.com, m.kookapp.cn, m5.amap.com, poplayer.template.alibaba.com, reading.snssdk.com, syh.zybang.com, tiance.wps.cn, tiebac.baidu.com, upos-sz-static.bilivideo.com, wmapi.meituan.com, www.kookapp.cn, www.xiaohongshu.com, www.zybang.com, xyst.yuanfudao.com

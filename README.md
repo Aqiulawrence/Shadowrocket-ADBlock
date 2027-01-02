@@ -1,8 +1,8 @@
 # ADBlock
 
-自用 Shadowrocket 去广告模块。包含 28 款 App 的去广告规则，另含 81 条通用广告拦截规则，其他 App 若无法拦截请提交 issue。
+自用 Shadowrocket 去广告模块。包含 25 款 App 的去广告规则，另含 81 条通用广告拦截规则，其他 App 若无法拦截请提交 issue。
 
-28 款 App 分别为：高德地图、网易云音乐、哔哩哔哩、米游社、TapTap、百度贴吧、小红书、京东、淘宝、拼多多、闲鱼、美团、网易有道词典、墨迹天气、抖音、同花顺、中国建设银行、云闪付、KOOK、小黑盒、中国移动、作业帮、小猿搜题、WPS Office、番茄小说、爱思全能版、华为运动健康、YouTube。
+25 款 App 分别为：高德地图、网易云音乐、哔哩哔哩、米游社、TapTap、百度贴吧、小红书、京东、淘宝、拼多多、闲鱼、美团、网易有道词典、抖音、同花顺、中国建设银行、KOOK、小黑盒、中国移动、作业帮、小猿搜题、WPS Office、番茄小说、华为运动健康、YouTube。
 
 ## 安装
 
@@ -23,7 +23,7 @@ https://raw.githubusercontent.com/Aqiulawrence/Shadowrocket-ADBlock/refs/heads/m
 | B 站暂停倒计时和广告面板 | B03 为 `PlayPause` 返回本地空响应，不需要下载脚本。 |
 | B 站播放器下方的横幅和推荐广告 | B04 在设备上过滤已知广告字段，使用固定版本的 [BiliSR 视频页脚本](https://raw.githubusercontent.com/bkmashiro/BiliSR/35c61983c141050c07a99c6342a7a368c4897687/dist/bilisr-view-v0.3.1.js)。此脚本可以读取匹配的解密响应。 |
 
-共 165 条规则，包含 121 条域名拦截、28 条 URL 重写、4 条本地响应、11 条响应正文改写和 1 条视频页脚本规则。B 站新增规则未挂接播放地址、评论、弹幕或首页信息流接口。
+共 159 条规则，包含 116 条域名拦截、27 条 URL 重写、4 条本地响应、11 条响应正文改写和 1 条视频页脚本规则。B 站新增规则未挂接播放地址、评论、弹幕或首页信息流接口。
 
 ## 常见问题
 
@@ -33,4 +33,4 @@ https://raw.githubusercontent.com/Aqiulawrence/Shadowrocket-ADBlock/refs/heads/m
 
 2027 年 1 月 1 日新增 B 站暂停和视频页过滤，并为网易云音乐补充两处广告素材域名，扩展两条已有规则以覆盖子域名。同日补充 KOOK 移动端接口、广告设置和第三方广告域名。后续更新沿用同一文件地址。视频脚本固定到具体提交，后续升级需要在模块中更新脚本地址。
 
-查看[模块原文](ADBlock.srmodule)、[48 份资料与逐条出处](SOURCES.md)和[许可声明](LICENSE.txt)。模块采用 GPL-3.0，保留 BiliSR 的 MIT 许可声明。
+查看[模块原文](ADBlock.srmodule)、[43 份资料与逐条出处](SOURCES.md)和[许可声明](LICENSE.txt)。模块采用 GPL-3.0，保留 BiliSR 的 MIT 许可声明。
