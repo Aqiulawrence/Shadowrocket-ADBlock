@@ -33,4 +33,4 @@ https://raw.githubusercontent.com/Aqiulawrence/Shadowrocket-ADBlock/refs/heads/m
 
 2027 年 1 月 1 日新增 B 站暂停和视频页过滤，并为网易云音乐补充两处广告素材域名，扩展两条已有规则以覆盖子域名。同日补充 KOOK 移动端接口、广告设置和第三方广告域名。后续更新沿用同一文件地址。视频脚本固定到具体提交，后续升级需要在模块中更新脚本地址。
 
-查看[模块原文](ADBlock.srmodule)、[44 份资料与逐条出处](SOURCES.md)和[许可声明](LICENSE.txt)。模块采用 GPL-3.0，保留 BiliSR 的 MIT 许可声明。
+查看[模块原文](ADBlock.srmodule)、[45 份资料与逐条出处](SOURCES.md)和[许可声明](LICENSE.txt)。模块采用 GPL-3.0，保留 BiliSR 的 MIT 许可声明。

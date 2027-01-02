@@ -183,11 +183,11 @@ DOMAIN,tx-ad.a.yximgs.com,REJECT,extended-matching,pre-matching
 # E08 · 中国移动 · 广告列表
 ^https?://(?:client\.app\.coc\.10086\.cn|app\.10086\.cn)/biz-orange/DN/explorePage/getAdverList/?(?:\?[^#]*)?$ - reject-dict
 # E09 · 中国移动 · 启动初始化（可能影响登录）
-^https?://(?:client\.app\.coc\.10086\.cn|clientaccess\.10086\.cn)/biz-orange/DN/init/startInit/?(?:\?[^#]*)?$ - reject-200
+^https?://(?:client\.app\.coc|clientaccess|app)\.10086\.cn(?::(?:80|443))?/biz-orange/DN/init/startInit/?(?:\?[^#]*)?$ - reject-dict
 # E19 · 中国移动 · 开屏素材
-^https?://res\.app\.coc\.10086\.cn(?::(?:80|443))?/qwhdcdn_cmcc-cs_cn/prd-mgcenter/(?:[^/?#]+/)*(?:[^./?#]+|[^/?#]+\.(?:[Jj][Pp][Ee]?[Gg]|[Pp][Nn][Gg]|[Ww][Ee][Bb][Pp]|[Gg][Ii][Ff]|[Aa][Vv][Ii][Ff]|[Mm][Pp]4))(?:\?[^#]*)?$ - reject-200
+^https?://res\.app\.coc\.10086\.cn(?::(?:80|443))?/qwhdcdn_cmcc-cs_cn/prd-mgcenter/(?:[^/?#]+/)*(?:[^./?#]+|[^/?#]+\.(?:[Jj][Pp][Ee]?[Gg]|[Pp][Nn][Gg]|[Ww][Ee][Bb][Pp]|[Gg][Ii][Ff]|[Aa][Vv][Ii][Ff]|[Mm][Pp]4))(?:\?[^#]*)?$ - reject
 # E20 · 中国移动 · 补拦素材图片（可能影响普通活动图）
-^https?://res\.app\.coc\.10086\.cn(?::(?:80|443))?/group\d/M00/[0-9]{2}/[A-Z0-9]{2}/[^/?#]+\.[Jj][Pp][Ee]?[Gg](?:\?[^#]*)?$ - reject-200
+^https?://res\.app\.coc\.10086\.cn(?::(?:80|443))?/group\d/M00/[0-9]{2}/[A-Z0-9]{2}/[^/?#]+\.[Jj][Pp][Ee]?[Gg](?:\?[^#]*)?$ - reject
 # E10 · 作业帮
 ^https?://(?:syh\.zybang\.com|www\.zybang\.com)/(?:com/)?adx(?:/[^?#]*)?(?:\?[^#]*)?$ - reject-200
 # E11 · 小猿搜题
