@@ -183,7 +183,7 @@ DOMAIN,tx-ad.a.yximgs.com,REJECT,extended-matching,pre-matching
 # E08 · 中国移动 · 广告列表
 ^https?://(?:client\.app\.coc\.10086\.cn|app\.10086\.cn)/biz-orange/DN/explorePage/getAdverList/?(?:\?[^#]*)?$ - reject-dict
 # E09 · 中国移动 · 启动初始化（可能影响登录）
-^https?://(?:client\.app\.coc|clientaccess|app)\.10086\.cn(?::(?:80|443))?/biz-orange/DN/init/startInit/?(?:\?[^#]*)?$ - reject-dict
+^https?://(?:client\.app\.coc|clientaccess|app)\.10086\.cn(?::(?:80|443))?/biz-orange/DN/init/startInit/?(?:\?[^#]*)?$ - reject
 # E19 · 中国移动 · 开屏资源目录（可能影响活动页）
 ^https?://res\.app\.coc\.10086\.cn(?::(?:80|443))?/qwhdcdn_cmcc-cs_cn/prd-mgcenter/[^#]*$ - reject
 # E20 · 中国移动 · 补拦素材图片（可能影响普通活动图）
